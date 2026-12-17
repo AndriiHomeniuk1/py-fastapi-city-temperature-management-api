@@ -39,7 +39,18 @@ async def update_city(
     city_id: int,
     city_in: schemas.CityCreate,
 ) -> models.DBCity | None:
-    pass
+    db_city = await db.get(models.DBCity, city_id)
+
+    if db_city is None:
+        return None
+
+    db_city.name = city_in.name
+    db_city.additional_info = city_in.additional_info
+
+    await db.commit()
+    await db.refresh(db_city)
+
+    return db_city
 
 
 async def delete_city(db: AsyncSession, city_id: int) -> bool:
