@@ -24,7 +24,14 @@ async def create_city(
     db: AsyncSession,
     city_in: schemas.CityCreate,
 ) -> models.DBCity:
-    pass
+    db_city = models.DBCity(
+        name=city_in.name,
+        additional_info=city_in.additional_info,
+    )
+    db.add(db_city)
+    await db.commit()
+    await db.refresh(db_city)
+    return db_city
 
 
 async def update_city(
