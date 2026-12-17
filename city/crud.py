@@ -8,7 +8,9 @@ from city import schemas
 
 
 async def get_all_cities(db: AsyncSession) -> Sequence[models.DBCity]:
-    pass
+    cities = await db.scalars(select(models.DBCity))
+
+    return cities.all()
 
 
 async def get_city_by_id(
