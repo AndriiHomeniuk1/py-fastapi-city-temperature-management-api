@@ -17,7 +17,7 @@ async def get_city_by_id(
     db: AsyncSession,
     city_id: int,
 ) -> models.DBCity | None:
-    pass
+    return await db.get(models.DBCity, city_id)
 
 
 async def create_city(
