@@ -8,7 +8,7 @@ SQLALCHEMY_DATABASE_URL = settings.DATABASE_URL
 
 engine = create_async_engine(SQLALCHEMY_DATABASE_URL)
 
-SessionLocal = async_sessionmaker(
+AsyncSessionLocal = async_sessionmaker(
     bind=engine,
     expire_on_commit=False,
 )
