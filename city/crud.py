@@ -48,7 +48,6 @@ async def update_city(
     db_city.additional_info = city_in.additional_info
 
     await db.commit()
-    await db.refresh(db_city)
 
     return db_city
 
