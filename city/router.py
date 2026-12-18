@@ -1,6 +1,6 @@
 from fastapi import APIRouter, status
 
-from city import schemas
+from city import schemas, crud
 from dependencies import DBSession
 
 router = APIRouter(prefix="/cities", tags=["cities"])
@@ -8,7 +8,7 @@ router = APIRouter(prefix="/cities", tags=["cities"])
 
 @router.get("", response_model=list[schemas.CityRead])
 async def get_cities(db: DBSession):
-    pass
+    return await crud.get_all_cities(db=db)
 
 
 @router.post(
