@@ -1,0 +1,35 @@
+from fastapi import APIRouter, status
+
+from city import schemas
+from dependencies import DBSession
+
+router = APIRouter(prefix="/cities", tags=["cities"])
+
+
+@router.get("", response_model=list[schemas.CityRead])
+async def get_cities(db: DBSession):
+    pass
+
+
+@router.post(
+    "",
+    response_model=schemas.CityRead,
+    status_code=status.HTTP_201_CREATED,
+)
+async def create_city(city: schemas.CityCreate, db: DBSession):
+    pass
+
+
+@router.get("/{city_id}", response_model=schemas.CityRead)
+async def get_city(city_id: int, db: DBSession):
+    pass
+
+
+@router.put("/{city_id}", response_model=schemas.CityRead)
+async def update_city(city_id: int, city: schemas.CityCreate, db: DBSession):
+    pass
+
+
+@router.delete("/{city_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_city(city_id: int, db: DBSession):
+    pass
