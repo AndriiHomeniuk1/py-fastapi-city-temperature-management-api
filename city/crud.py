@@ -54,4 +54,11 @@ async def update_city(
 
 
 async def delete_city(db: AsyncSession, city_id: int) -> bool:
-    pass
+    db_city = await db.get(models.DBCity, city_id)
+
+    if db_city is None:
+        return False
+
+    await db.delete(db_city)
+    await db.commit()
+    return True
