@@ -1,4 +1,5 @@
-from fastapi import APIRouter, status
+from fastapi import APIRouter, status, HTTPException
+from sqlalchemy.exc import IntegrityError
 
 from city import schemas, crud
 from dependencies import DBSession
@@ -17,7 +18,14 @@ async def get_cities(db: DBSession):
     status_code=status.HTTP_201_CREATED,
 )
 async def create_city(city: schemas.CityCreate, db: DBSession):
-    pass
+    try:
+        return await crud.create_city(db=db, city_in=city)
+    except IntegrityError:
+        await db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="City with this name already exists"
+        )
 
 
 @router.get("/{city_id}", response_model=schemas.CityRead)
