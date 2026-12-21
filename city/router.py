@@ -30,7 +30,13 @@ async def create_city(city: schemas.CityCreate, db: DBSession):
 
 @router.get("/{city_id}", response_model=schemas.CityRead)
 async def get_city(city_id: int, db: DBSession):
-    pass
+    city = await crud.get_city_by_id(db=db, city_id=city_id)
+    if city is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="City not found"
+        )
+    return city
 
 
 @router.put("/{city_id}", response_model=schemas.CityRead)
