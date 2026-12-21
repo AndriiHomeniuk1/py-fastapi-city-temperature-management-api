@@ -41,7 +41,25 @@ async def get_city(city_id: int, db: DBSession):
 
 @router.put("/{city_id}", response_model=schemas.CityRead)
 async def update_city(city_id: int, city: schemas.CityCreate, db: DBSession):
-    pass
+    try:
+        update_city = await crud.update_city(
+            db=db,
+            city_id=city_id,
+            city_in=city
+        )
+    except IntegrityError:
+        await db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="City with this name already exists"
+        )
+
+    if update_city is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="City not found"
+        )
+    return update_city
 
 
 @router.delete("/{city_id}", status_code=status.HTTP_204_NO_CONTENT)
