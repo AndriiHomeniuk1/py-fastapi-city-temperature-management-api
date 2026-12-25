@@ -21,3 +21,20 @@ async def get_city_coordinates(
         return None
 
     return results[0]["latitude"], results[0]["longitude"]
+
+
+async def get_temperature_by_coords(
+    client: httpx.AsyncClient,
+    latitude: float,
+    longitude: float
+) -> float:
+    response = await client.get(
+        WEATHER_URL,
+        params={
+            "latitude": latitude,
+            "longitude": longitude,
+            "current": "temperature_2m",
+        },
+    )
+    response.raise_for_status()
+    return response.json()["current"]["temperature_2m"]
