@@ -38,3 +38,15 @@ async def get_temperature_by_coords(
     )
     response.raise_for_status()
     return response.json()["current"]["temperature_2m"]
+
+
+async def get_city_temperature(
+    city_name: str,
+    client: httpx.AsyncClient,
+) -> float | None:
+    coords = await get_city_coordinates(client, city_name)
+    if coords is None:
+        return None
+
+    latitude, longitude = coords
+    return await get_temperature_by_coords(client, latitude, longitude)
