@@ -1,0 +1,23 @@
+import httpx
+
+
+SEARCH_CITY_COORDS_URL = "https://geocoding-api.open-meteo.com/v1/search"
+WEATHER_URL = "https://api.open-meteo.com/v1/forecast"
+
+
+async def get_city_coordinates(
+    client: httpx.AsyncClient,
+    city_name: str,
+) -> tuple[float, float] | None:
+    response = await client.get(
+        SEARCH_CITY_COORDS_URL,
+        params={"name": city_name, "count": 1, "language": "en",
+                "format": "json"},
+    )
+    response.raise_for_status()
+    results = response.json().get("results")
+
+    if not results:
+        return None
+
+    return results[0]["latitude"], results[0]["longitude"]
